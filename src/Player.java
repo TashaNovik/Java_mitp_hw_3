@@ -2,7 +2,7 @@ package src;
 
 public abstract class Player {
     protected String name;
-    protected char mark; // здесь будет метка игрока либо X, либо O.
+    protected char mark;
 
     public Player(String name, char mark) {
         this.name = name;

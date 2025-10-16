@@ -4,7 +4,6 @@ import java.util.Scanner;
 import java.util.InputMismatchException;
 
 public class Game {
-
     private static Game instance;
 
     private final Board board;
@@ -16,7 +15,7 @@ public class Game {
         this.board = board;
         this.player1 = player1;
         this.player2 = player2;
-        this.currentPlayer = this.player1; // Начинает всегда игрок 1
+        this.currentPlayer = this.player1;
     }
 
     public static Game getInstance(Board board, Player player1, Player player2) {
@@ -33,10 +32,9 @@ public class Game {
         }
     }
 
-    // Основной игровой цикл
     private void startGameLoop() {
         while (true) {
-            clearConsole(); // Очищаем консоль перед каждым ходом
+            clearConsole();
             System.out.println("Текущий ход: " + currentPlayer.getName());
             board.displayBoard();
             currentPlayer.makeMove(board);
@@ -44,7 +42,7 @@ public class Game {
             if (checkForWinOrDraw()) {
                 clearConsole();
                 System.out.println("Игра окончена!");
-                board.displayBoard(); // Показать финальное состояние доски
+                board.displayBoard();
                 break;
             }
 

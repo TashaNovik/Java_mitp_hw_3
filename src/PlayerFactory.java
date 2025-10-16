@@ -1,7 +1,8 @@
 // Используем enum для типобезопасности
 enum PlayerType {
     HUMAN,
-    AI
+    AI,
+    UNBEATABLE_AI
 }
 
 public class PlayerFactory {
@@ -12,8 +13,9 @@ public class PlayerFactory {
                 return new HumanPlayer(name, mark);
             case AI:
                 return new AIPlayer(name, mark);
+            case UNBEATABLE_AI: // Новый case
+                return new UnbeatableAIPlayer(name, mark);
             default:
-                // В теории, сюда мы никогда не попадем благодаря enum
                 throw new IllegalArgumentException("Неизвестный тип игрока: " + type);
         }
     }
