@@ -1,3 +1,5 @@
+package tictactoe;
+
 // Используем enum для типобезопасности
 enum PlayerType {
     HUMAN,

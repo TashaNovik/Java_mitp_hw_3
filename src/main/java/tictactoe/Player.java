@@ -1,4 +1,4 @@
-package src;
+package tictactoe;
 
 public abstract class Player {
     protected String name;

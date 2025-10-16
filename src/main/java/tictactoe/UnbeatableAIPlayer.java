@@ -1,28 +1,29 @@
-package src;
+package tictactoe;
+
 import java.util.Random;
 
-public class AIPlayer extends Player {
+public class UnbeatableAIPlayer extends Player {
 
-    public AIPlayer(String name, char mark) {
+    public UnbeatableAIPlayer(String name, char mark) {
         super(name, mark);
     }
 
     @Override
     public void makeMove(Board board) {
-        System.out.println(this.name + " (" + this.mark + ") делает ход...");
+        System.out.println(this.name + " (" + this.mark + ") вычисляет лучший ход...");
         try {
-            Thread.sleep(1000);
+            Thread.sleep(1500);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
 
         Random random = new Random();
         int row, col;
+        int size = board.getSize();
 
         while (true) {
-            row = random.nextInt(3);
-            col = random.nextInt(3);
-
+            row = random.nextInt(size);
+            col = random.nextInt(size);
             if (board.isCellEmpty(row, col)) {
                 board.placeMark(row, col, this.mark);
                 System.out.println("Компьютер выбрал ячейку (" + (row + 1) + ", " + (col + 1) + ")");
@@ -30,6 +31,4 @@ public class AIPlayer extends Player {
             }
         }
     }
-
-
 }

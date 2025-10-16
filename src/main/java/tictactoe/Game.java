@@ -1,7 +1,4 @@
-package src;
-
-import java.util.Scanner;
-import java.util.InputMismatchException;
+package tictactoe;
 
 public class Game {
     private static Game instance;
