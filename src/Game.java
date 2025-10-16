@@ -4,17 +4,28 @@ import java.util.Scanner;
 import java.util.InputMismatchException;
 
 public class Game {
+
+    private static Game instance;
+
     private final Board board;
     private Player player1;
     private Player player2;
     private Player currentPlayer;
 
-    public Game(Board board, Player player1, Player player2) {
+    private Game(Board board, Player player1, Player player2) {
         this.board = board;
         this.player1 = player1;
         this.player2 = player2;
         this.currentPlayer = this.player1; // Начинает всегда игрок 1
     }
+
+    public static Game getInstance(Board board, Player player1, Player player2) {
+        if (instance == null) {
+            instance = new Game(board, player1, player2);
+        }
+        return instance;
+    }
+
 
     public static void clearConsole() {
         for (int i = 0; i < 25; i++) {
