@@ -9,8 +9,11 @@ public class Game {
     private Player player2;
     private Player currentPlayer;
 
-    public Game() {
-        board = new Board();
+    public Game(Board board, Player player1, Player player2) {
+        this.board = board;
+        this.player1 = player1;
+        this.player2 = player2;
+        this.currentPlayer = this.player1; // Начинает всегда игрок 1
     }
 
     public static void clearConsole() {
@@ -39,7 +42,6 @@ public class Game {
     }
 
     public void start() {
-        selectGameMode();
         startGameLoop();
     }
 
@@ -63,37 +65,6 @@ public class Game {
             return true;
         }
         return false;
-    }
-
-    private void selectGameMode() {
-        Scanner scanner = new Scanner(System.in);
-        System.out.println("Добро пожаловать в Крестики-нолики!");
-        System.out.println("Выберите режим игры:");
-        System.out.println("1: Человек против Человека");
-        System.out.println("2: Человек против Компьютера");
-
-        int choice = 0;
-        while (choice != 1 && choice != 2) {
-            System.out.print("Ваш выбор: ");
-            try {
-                choice = scanner.nextInt();
-                if (choice != 1 && choice != 2) {
-                    System.out.println("Неверный ввод. Пожалуйста, введите 1 или 2.");
-                }
-            } catch (InputMismatchException e) {
-                System.out.println("Неверный ввод. Пожалуйста, введите число 1 или 2.");
-                scanner.next(); // Очистка буфера
-            }
-        }
-
-        player1 = new HumanPlayer("Игрок 1", 'X');
-        if (choice == 1) {
-            player2 = new HumanPlayer("Игрок 2", 'O');
-        } else {
-            player2 = new AIPlayer("Компьютер", 'O');
-        }
-
-        currentPlayer = player1; // Начинает всегда Игрок 1
     }
 
 }
